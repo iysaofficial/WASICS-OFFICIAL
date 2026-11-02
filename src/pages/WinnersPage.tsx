@@ -28,7 +28,8 @@ const WinnersPage = () => {
     {
       name: "Elementary",
       pdfLink: {
-        Offline: "",
+        Offline:
+          "https://drive.google.com/file/d/1ERoI4AbWr5s11RxZ3HucjEmIczM2urI2/view?usp=sharing",
         Online:
           "https://drive.google.com/file/d/1RxuDFJTRUw9DO2QAi5GP-DvE4nNsok6z/view?usp=sharing",
       },
@@ -36,7 +37,8 @@ const WinnersPage = () => {
     {
       name: "Secondary",
       pdfLink: {
-        Offline: "",
+        Offline:
+          "https://drive.google.com/file/d/1LXywml6d3mTyX-5gIsywhqaFDPvNPzbl/view?usp=sharing",
         Online:
           "https://drive.google.com/file/d/1HREIYhF8C6VuEAkZt3YfV-wsUNOnfh7U/view?usp=sharing",
       },
@@ -44,7 +46,8 @@ const WinnersPage = () => {
     {
       name: "University",
       pdfLink: {
-        Offline: "",
+        Offline:
+          "https://drive.google.com/file/d/1Sh5s4qg8U447Fz1b9n4t1QYiqjGoGSt3/view?usp=sharing",
         Online:
           "https://drive.google.com/file/d/1cMUpTQS_i_0Gimr5_k2AVpfRJY7gul-3/view?usp=sharing",
       },

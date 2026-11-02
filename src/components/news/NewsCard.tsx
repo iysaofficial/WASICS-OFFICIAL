@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Calendar, ExternalLink, Globe, Clock, ArrowUpRight } from "lucide-react";
+import {
+  Calendar,
+  ExternalLink,
+  Globe,
+  Clock,
+  ArrowUpRight,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NewsArticle } from "@/data/newsData";
 
@@ -62,10 +68,7 @@ export const NewsCard = ({ article, index }: NewsCardProps) => {
         )}
 
         {/* Floating Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-          <span className="px-3 py-1 rounded-full text-xs font-semibold bg-primary/90 text-primary-foreground backdrop-blur-md shadow-md">
-            {article.category}
-          </span>
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-end gap-2 pointer-events-none">
           <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-background/90 text-foreground backdrop-blur-md shadow-sm border border-border/50">
             {article.year}
           </span>
@@ -78,7 +81,9 @@ export const NewsCard = ({ article, index }: NewsCardProps) => {
         <div className="flex items-center gap-3 text-xs text-muted-foreground mb-3 flex-wrap">
           <div className="flex items-center gap-1">
             <Globe className="w-3.5 h-3.5 text-primary" />
-            <span className="font-medium text-foreground/80">{article.sourceName}</span>
+            <span className="font-medium text-foreground/80">
+              {article.sourceName}
+            </span>
           </div>
           <span>•</span>
           <div className="flex items-center gap-1">
@@ -116,7 +121,7 @@ export const NewsCard = ({ article, index }: NewsCardProps) => {
         {/* Footer Action */}
         <div className="pt-4 border-t border-border/60 flex items-center justify-between mt-auto gap-3">
           <div className="text-xs text-muted-foreground flex items-center gap-1">
-            <span>Liputan Berita</span>
+            <span>News Coverage</span>
           </div>
 
           <a
@@ -129,7 +134,7 @@ export const NewsCard = ({ article, index }: NewsCardProps) => {
               size="sm"
               className="gap-1.5 font-semibold text-xs shadow-sm hover:shadow group-hover:bg-primary transition-all duration-200"
             >
-              <span>Kunjungi Sumber</span>
+              <span>Click Here</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Button>
           </a>

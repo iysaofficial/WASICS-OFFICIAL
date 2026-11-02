@@ -8,7 +8,6 @@ export interface NewsArticle {
   sourceUrl: string;
   publishedDate: string;
   year: string;
-  category: string;
   readTime?: string;
 }
 
@@ -38,7 +37,7 @@ export const newsArticles: NewsArticle[] = [
       "https://mudipat.co/2026/10/26/alhamdulillah-borong-3-gold-medal-tim-little-inventors-mudipat-digdaya-di-kancah-internasional-wasisc-2026/",
     publishedDate: "26 Oktober 2026",
     year: "2026",
-    category: "Prestasi Siswa",
+
     readTime: "3 min read",
   },
   {
@@ -55,7 +54,6 @@ export const newsArticles: NewsArticle[] = [
       "https://www.facebook.com/Patinews/posts/mtsn-1-pati-sabet-emas-perak-special-award-di-ajang-riset-internasional-wasisc-2/1612262540918059/",
     publishedDate: "27 Oktober 2026",
     year: "2026",
-    category: "Liputan Media",
     readTime: "2 min read",
   },
   {
@@ -72,7 +70,6 @@ export const newsArticles: NewsArticle[] = [
       "https://mudipat.co/2026/10/26/gemilang-di-kancah-internasional-smartiest-mudipat-raih-gold-medal-dan-best-poster-wasisc-2026/",
     publishedDate: "26 Oktober 2026",
     year: "2026",
-    category: "Inovasi & Riset",
     readTime: "4 min read",
   },
   {
@@ -89,7 +86,6 @@ export const newsArticles: NewsArticle[] = [
       "https://www.portalljateng.id/tim-riset-mtsn-1-pati-borong-medali-di-ajang-internasional-wasisc-2026/",
     publishedDate: "27 Oktober 2026",
     year: "2026",
-    category: "Pendidikan",
     readTime: "3 min read",
   },
 ];

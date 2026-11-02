@@ -19,22 +19,11 @@ import { newsArticles, availableNewsYears, NewsArticle } from "@/data/newsData";
 const NewsPage = () => {
   const [selectedYear, setSelectedYear] = useState<string>("2026");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-
-  // Extract unique categories for selected year
-  const categories = useMemo(() => {
-    const list = newsArticles
-      .filter((item) => item.year === selectedYear)
-      .map((item) => item.category);
-    return ["All", ...Array.from(new Set(list))];
-  }, [selectedYear]);
 
   // Filtered articles
   const filteredArticles = useMemo(() => {
     return newsArticles.filter((article) => {
       const matchesYear = article.year === selectedYear;
-      const matchesCategory =
-        selectedCategory === "All" || article.category === selectedCategory;
       const query = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !query ||
@@ -42,9 +31,9 @@ const NewsPage = () => {
         article.excerpt.toLowerCase().includes(query) ||
         article.sourceName.toLowerCase().includes(query);
 
-      return matchesYear && matchesCategory && matchesSearch;
+      return matchesYear && matchesSearch;
     });
-  }, [selectedYear, selectedCategory, searchQuery]);
+  }, [selectedYear, searchQuery]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -89,7 +78,6 @@ const NewsPage = () => {
                 onClick={() => {
                   if (!obj.disabled) {
                     setSelectedYear(obj.value);
-                    setSelectedCategory("All");
                   }
                 }}
                 className={`relative px-8 py-2.5 rounded-full text-base font-bold transition-all duration-300 ${
@@ -145,7 +133,7 @@ const NewsPage = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari berita atau sumber..."
+              placeholder="Search for News..."
               className="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-card border border-border/80 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-muted-foreground/60"
             />
             {searchQuery && (
@@ -191,7 +179,6 @@ const NewsPage = () => {
               size="sm"
               onClick={() => {
                 setSearchQuery("");
-                setSelectedCategory("All");
               }}
             >
               Reset Filter
