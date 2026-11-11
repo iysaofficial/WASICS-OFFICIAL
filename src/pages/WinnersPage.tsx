@@ -40,7 +40,7 @@ const WinnersPage = () => {
         Offline:
           "https://drive.google.com/file/d/1LXywml6d3mTyX-5gIsywhqaFDPvNPzbl/view?usp=sharing",
         Online:
-          "https://drive.google.com/file/d/1HREIYhF8C6VuEAkZt3YfV-wsUNOnfh7U/view?usp=sharing",
+          "https://drive.google.com/file/d/1Hk9GuaF6kOtCjsYUkZW5B5HSeHgdyT4E/view?usp=sharing",
       },
     },
     {
