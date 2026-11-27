@@ -1,24 +1,28 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { ClipboardCheck, ExternalLink, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ClipboardCheck, ArrowRight, ShieldCheck } from "lucide-react";
+import { useTahunKurasi } from "@/hooks/use-tahun-kurasi";
 
 const CurationPage = () => {
+  // Tahun yang berkas kurasinya sudah terbit di dasbor IYSA (terbaru dulu).
+  const tahunKurasi = useTahunKurasi();
   const [selectedYear, setSelectedYear] = useState("2026");
 
+  useEffect(() => {
+    if (tahunKurasi && tahunKurasi.length > 0 && !tahunKurasi.includes(selectedYear)) {
+      setSelectedYear(tahunKurasi[0]);
+    }
+  }, [tahunKurasi, selectedYear]);
+
   const availableYears = [
-    { label: "2026", value: "2026", disabled: false },
-    { label: "2027 (Soon)", value: "2027", disabled: true }
+    ...(tahunKurasi ?? []).map((t) => ({ label: t, value: t, disabled: false })),
+    ...((tahunKurasi ?? []).includes("2027") ? [] : [{ label: "2027 (Soon)", value: "2027", disabled: true }]),
   ];
 
-  const getDriveLink = (year: string) => {
-    // Return corresponding drive folder links
-    if (year === "2026") return "";
-    return "";
-  };
-
-  const currentDriveLink = getDriveLink(selectedYear);
+  const tersedia = (tahunKurasi ?? []).includes(selectedYear);
 
   return (
     <div className="min-h-screen bg-background">
@@ -118,15 +122,15 @@ const CurationPage = () => {
                 </div>
 
                 <div className="w-full mt-2">
-                  {currentDriveLink ? (
-                    <a href={currentDriveLink} target="_blank" rel="noopener noreferrer" className="block outline-none">
-                      <button className="w-full py-4 px-6 rounded-2xl bg-secondary hover:bg-secondary/90 text-white font-bold text-lg border-none cursor-pointer flex items-center justify-center gap-3 shadow-lg transition-transform hover:scale-[1.02]">
-                        Open Drive Folder <ExternalLink size={20} />
-                      </button>
-                    </a>
+                  {tersedia ? (
+                    <Link to={`/curation/${selectedYear}`} className="block outline-none">
+                      <span className="w-full py-4 px-6 rounded-2xl bg-secondary hover:bg-secondary/90 text-white font-bold text-lg flex items-center justify-center gap-3 shadow-lg transition-transform hover:scale-[1.02]">
+                        View Curation Documents <ArrowRight size={20} />
+                      </span>
+                    </Link>
                   ) : (
                     <button className="w-full py-4 px-6 rounded-2xl bg-muted text-muted-foreground font-bold text-lg border-none cursor-not-allowed">
-                      Folder Not Available Yet
+                      {tahunKurasi === null ? "Loading…" : "Documents Not Available Yet"}
                     </button>
                   )}
                 </div>

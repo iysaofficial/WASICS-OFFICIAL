@@ -16,6 +16,7 @@ import AboutPage from "./pages/AboutPage";
 import WinnersPage from "./pages/WinnersPage";
 import CertificatesPage from "./pages/CertificatesPage";
 import CurationPage from "./pages/CurationPage";
+import CurationYearPage from "./pages/CurationYearPage";
 import NewsPage from "./pages/NewsPage";
 import ThankYouPage from "./pages/thankyou";
 
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/winners" element={<WinnersPage />} />
           <Route path="/certificates" element={<CertificatesPage />} />
           <Route path="/curation" element={<CurationPage />} />
+          <Route path="/curation/:year" element={<CurationYearPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/homeregist" element={<HomeRegist />} />
           <Route path="/homeindo" element={<HomeIndo />} />

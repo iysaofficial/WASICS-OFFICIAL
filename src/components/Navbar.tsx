@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { CurationMenuDesktop, CurationMenuMobile } from "@/components/CurationMenu";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -98,15 +99,19 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                className="text-muted-foreground hover:text-primary font-medium transition-colors duration-200"
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.href === "/curation" ? (
+                <CurationMenuDesktop key={link.name} />
+              ) : (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className="text-muted-foreground hover:text-primary font-medium transition-colors duration-200"
+                >
+                  {link.name}
+                </Link>
+              )
+            )}
 
             {/* Media Dropdown */}
             <div
@@ -276,16 +281,23 @@ const Navbar = () => {
             className="md:hidden glass rounded-2xl mb-4 p-4"
           >
             <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="px-4 py-3 rounded-lg text-muted-foreground hover:text-primary hover:bg-muted font-medium transition-all"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) =>
+                link.href === "/curation" ? (
+                  <CurationMenuMobile
+                    key={link.name}
+                    onNavigate={() => setIsMobileMenuOpen(false)}
+                  />
+                ) : (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className="px-4 py-3 rounded-lg text-muted-foreground hover:text-primary hover:bg-muted font-medium transition-all"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                )
+              )}
 
               {/* Media Mobile Accordion */}
               <div>
